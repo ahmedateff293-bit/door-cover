@@ -303,7 +303,7 @@ html[lang="en"] .sprice b{font-family:"Inter",sans-serif;font-size:14.5px}
 .cmp-row.is-us b{padding-inline-end:92px}
 .cmp-row .chip{white-space:nowrap}
 /* اختيار الأشكال */
-.gal{grid-template-columns:repeat(3,1fr);gap:9px;max-height:500px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px;margin-top:14px}
+.gal{grid-template-columns:repeat(3,1fr);gap:9px;padding:2px;margin-top:14px}
 .gal .dcard .dmeta{padding:7px 8px 8px}
 .gal .dcard .dmeta b{font-size:11.5px;line-height:1.35}
 .gal .dcard .dmeta span{font-size:10.5px;margin-top:1px}
@@ -363,6 +363,12 @@ html[lang="en"] .sprice b{font-family:"Inter",sans-serif;font-size:14.5px}
 .limg svg{height:100%}
 .shot .scene{aspect-ratio:3/3.6}
 .lb-img{aspect-ratio:3/3.4;padding:0;display:block}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.chips .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--brand);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.chips .chip i{font-style:normal;color:var(--accent);font-weight:800}
+.chips .edit{font:inherit;font-size:12.5px;font-weight:700;color:var(--accent);background:none;border:0;padding:7px 2px;cursor:pointer;text-decoration:underline}
+.chips .empty{font-size:12.5px;color:#8a7f83}
+#spick.is-ok{color:var(--accent);font-weight:700}
 </style>
 
 <body>
@@ -421,6 +427,17 @@ html[lang="en"] .sprice b{font-family:"Inter",sans-serif;font-size:14.5px}
   </div>
 </section>
 
+<!-- التصميمات -->
+<section class="wrap" id="designs">
+  <div class="eyebrow" data-en="The designs">التصميمات</div>
+  <h2 style="font-size:clamp(23px,6.4vw,32px)" data-en="Pick the door you want">اختر شكل بابك</h2>
+  <p class="lede" data-en="Tap a design to pick it, and + to take the same one more than once. The total has to match the number of doors you choose below, and the magnifier shows it larger.">دوس على الشكل يختاره، و+ لو عايز نفس الشكل أكتر من مرة. مجموع الأشكال لازم يساوي عدد الأبواب اللي هتختاره تحت، وعلامة التكبير بتوريك الشكل كبير.</p>
+  <div class="pickbar"><span id="pickCount">٠ من ٢ أشكال</span></div>
+
+  <div class="gal" id="gal"></div>
+  <div class="galnote" data-en="12 designs to choose from.">١٢ شكل متاح تختار منهم.</div>
+</section>
+
 <!-- الباندل -->
 <section class="wrap" id="order" style="padding-top:8px">
   <div class="eyebrow" data-en="Choose your quantity">اختار الكمية</div>
@@ -431,6 +448,7 @@ html[lang="en"] .sprice b{font-family:"Inter",sans-serif;font-size:14.5px}
   <div class="formwrap" id="orderForm">
     <div class="eyebrow" data-en="Order details">بيانات الأوردر</div>
     <h3 class="fh" data-en="Where do we deliver?">هنوصل فين؟</h3>
+    <div class="chips" id="pickChips"></div>
 
     <div class="form">
       <label class="fld" id="wName">
@@ -484,17 +502,6 @@ html[lang="en"] .sprice b{font-family:"Inter",sans-serif;font-size:14.5px}
       <li><span class="e">💵</span><span data-en="Cash on delivery">دفع عند الاستلام</span></li>
     </ul>
   </div>
-</section>
-
-<!-- التصميمات -->
-<section class="wrap" style="padding-top:0" id="designs">
-  <div class="eyebrow" data-en="The designs">التصميمات</div>
-  <h2 style="font-size:clamp(23px,6.4vw,32px)" data-en="Pick the door you want">اختر شكل بابك</h2>
-  <p class="lede" data-en="Tap a design to add one, use − to take one off. The total has to match the quantity above, and the magnifier shows it larger.">دوس على الشكل يزيد واحد، و− لو عايز تقلل. مجموع الأشكال لازم يساوي الكمية اللي فوق، وعلامة التكبير بتوريك الشكل كبير.</p>
-  <div class="pickbar"><span id="pickCount">٠ من ٢ أشكال</span></div>
-
-  <div class="gal" id="gal"></div>
-  <div class="galnote" data-en="12 designs. Scroll inside the grid to see the rest.">١٢ شكل متاح. اسحب جوه الشبكة تشوف الباقي.</div>
 </section>
 
 <!-- قسم داكن -->
@@ -644,8 +651,8 @@ html[lang="en"] .sprice b{font-family:"Inter",sans-serif;font-size:14.5px}
 
 <div class="stickybar">
   <div class="in">
-    <div class="sprice"><span id="sqty">بابين</span><b id="sprice">٨٩٩ ج.م</b></div>
-    <a class="cta" id="waBtn2" href="#"><span data-en="Review my order">راجع الأوردر</span></a>
+    <div class="sprice"><span id="spick">٠ من ٢ أشكال</span><b id="sprice">٨٩٩ ج.م</b></div>
+    <a class="cta" id="waBtn2" href="#orderForm"><span data-en="Review my order">راجع الأوردر</span></a>
   </div>
 </div>
 
@@ -812,7 +819,7 @@ function renderGallery(){
          +   '<button type="button" class="dcard' + (n ? ' is-picked' : '') + '" data-i="' + i + '" aria-pressed="' + (n > 0) + '">'
          +     '<span class="dim">' + d.svg + '</span>'
          +     '<span class="dmeta"><b>' + T().dName(i) + '</b><span>' + T().dCode(i)
-         +       (n > 1 ? '<i class="dtimes" dir="ltr">×' + num(n) + '</i>' : '') + '</span></span>'
+         +       (n ? '<i class="dtimes" dir="ltr">×' + num(n) + '</i>' : '') + '</span></span>'
          +   '</button>'
          +   '<button type="button" class="dzoom" data-z="' + i + '" aria-label="' + T().zoom + '"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/></svg></button>'
          +   '<span class="dstep">'
@@ -1050,28 +1057,52 @@ function renderSum(){
     + '<div class="srow stot"><span>' + T().sumTotal + '</span><b>' + money(total) + '</b></div>';
 }
 
-/* ---------- التحديث ---------- */
-function waHref(text){
-  return WHATSAPP ? ("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text)) : "";
+/* الأشكال المختارة فوق بيانات الأوردر */
+function renderChips(){
+  var box = document.getElementById("pickChips");
+  if(!box) return;
+  var list = order.filter(function(i){ return counts[i] > 0; });
+  var html = list.map(function(i){
+    return '<span class="chip">' + T().dName(i) + ' <i dir="ltr">×' + num(counts[i]) + '</i></span>';
+  }).join("");
+  if(!list.length) html = '<span class="empty">' + (LANG === "en" ? "No designs picked yet" : "لسه مختارتش أشكال") + '</span>';
+  html += '<button type="button" class="edit" id="chipEdit">' + (LANG === "en" ? "Edit designs" : "تعديل الأشكال") + '</button>';
+  box.innerHTML = html;
+  var e = document.getElementById("chipEdit");
+  if(e) e.addEventListener("click", function(){
+    var d = document.getElementById("designs");
+    if(d && d.scrollIntoView) d.scrollIntoView({behavior:"smooth", block:"start"});
+  });
 }
+
+/* ---------- التحديث ---------- */
 function refresh(){
   var b = BUNDLES.filter(function(x){ return x.qty === state.qty; })[0] || BUNDLES[0];
-  document.getElementById("sqty").textContent = qtyName(b.qty);
+  var sp = document.getElementById("spick");
+  if(sp){
+    sp.textContent = T().counter(totalCount(), state.qty);
+    sp.classList.toggle("is-ok", pickReady());
+  }
   document.getElementById("sprice").textContent = money(b.price);
 
   var ok = pickReady();
-  ["waBtn", "waBtn2"].forEach(function(id){
-    var el = document.getElementById(id);
-    if(!el) return;
+  var w1 = document.getElementById("waBtn");
+  if(w1){
     if(ok){
-      el.classList.remove("is-off"); el.removeAttribute("aria-disabled");
-      el.setAttribute("href", "#orderForm");
+      w1.classList.remove("is-off"); w1.removeAttribute("aria-disabled");
+      w1.setAttribute("href", "#orderForm");
     } else {
-      el.classList.add("is-off"); el.setAttribute("aria-disabled", "true");
-      el.removeAttribute("href");
+      w1.classList.add("is-off"); w1.setAttribute("aria-disabled", "true");
+      w1.removeAttribute("href");
     }
-  });
+  }
+  var w2 = document.getElementById("waBtn2");
+  if(w2){
+    w2.classList.remove("is-off"); w2.removeAttribute("aria-disabled");
+    w2.setAttribute("href", "#orderForm");
+  }
   renderSum();
+  renderChips();
   ["topWa", "footWa"].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.setAttribute("href", "#order");
